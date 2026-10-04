@@ -95,6 +95,7 @@ namespace LegacyRando {
                     ((TextMeshPro)_textMesh.GetValue(db)).ForceMeshUpdate();
                     db.ShowPage(1);
                 }));
+                SendTextState.AddLastAction(new Lambda(() => ap.AddVisitFlag(VisitState.Previewed)));
                 self.GetState("Open Gates").AddTransition("FINISHED", "Toll Gate Opened");
                 self.GetState("Open Gates").Actions = [
                     new Lambda(() => {
