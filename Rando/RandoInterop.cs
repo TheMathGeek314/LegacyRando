@@ -1,4 +1,5 @@
 ﻿using Modding;
+using System.Collections.Generic;
 using System.IO;
 using ItemChanger;
 using ItemChanger.Locations;
@@ -6,7 +7,6 @@ using ItemChanger.Tags;
 using RandomizerMod.Logging;
 using RandomizerMod.RandomizerData;
 using RandomizerMod.RC;
-using System.Collections.Generic;
 
 namespace LegacyRando {
     internal static class RandoInterop {
@@ -43,10 +43,12 @@ namespace LegacyRando {
         }
 
         private static void DefineLocations() {
-            static void DefLoc(AbstractLocation loc, ISprite sprite, float x, float y) {
+            static void DefLoc(AbstractLocation loc, ISprite sprite, float x, float y, string group = "") {
                 InteropTag tag = AddTag(loc);
                 tag.Properties["PinSprite"] = sprite;
                 tag.Properties["WorldMapLocation"] = (loc.sceneName, x, y);
+                if(!string.IsNullOrEmpty(group))
+                    tag.Properties["PoolGroup"] = group;
                 Finder.DefineCustomLocation(loc);
             }
 
@@ -58,7 +60,7 @@ namespace LegacyRando {
                 sceneName = "Fungus1_03",
                 flingType = FlingType.Everywhere
             };
-            DefLoc(totem, new LegacySprite("TotemPin"), 54.04f, 12.627f);
+            DefLoc(totem, new LegacySprite("TotemPin"), 54.04f, 12.627f, "Soul Totems");
 
             DefLoc(new TollLocation { name = Consts.PeakToll, sceneName = "Mines_33" }, new LegacySprite("TollPin"), 49, 14);
             DefLoc(new TollLocation { name = Consts.DeepnestToll, sceneName = "Deepnest_41" }, new LegacySprite("TollPin"), 99.8f, 88.12f);
